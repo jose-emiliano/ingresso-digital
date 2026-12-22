@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingresso Digital — Felipe &amp; Rodolfo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --card: #1a1f2b;
+      --ticket-bg: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --accent-2: #fbbf24;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --border-light: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(251, 191, 36, 0.16), transparent 45%),
+        var(--bg);
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px 40px;
+    }
+
+    /* Top bar mimicking a real ticket platform */
+    .topbar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #111827;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+    }
+
+    /* Ticket container */
+    .ticket {
+      width: 100%;
+      max-width: 440px;
+      background: var(--ticket-bg);
+      color: var(--text-dark);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    /* Hero banner */
+    .hero {
+      position: relative;
+      min-height: 300px;
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #111827;
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(11, 13, 18, 0.55) 0%,
+          rgba(11, 13, 18, 0.08) 38%,
+          rgba(11, 13, 18, 0.45) 68%,
+          rgba(11, 13, 18, 0.94) 100%
+        ),
+        url('capa.jpg');
+      background-size: cover;
+      background-position: center 18%;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+    }
+
+    .hero-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .tour-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .classification {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .artist-label {
+      position: relative;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .artist-name {
+      position: relative;
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .subtitle {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    /* Details section */
+    .details {
+      padding: 22px 24px 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .info-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .info-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .info-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .highlight-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 4px;
+    }
+
+    .highlight-box .sector {
+      font-weight: 800;
+      color: #9a3412;
+      font-size: 1rem;
+    }
+
+    .highlight-box .lot {
+      font-size: 0.78rem;
+      color: #c2410c;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .badge-valid {
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Perforation divider */
+    .perforation {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      top: 0;
+    }
+
+    .perforation::before {
+      left: -14px;
+    }
+
+    .perforation::after {
+      right: -14px;
+    }
+
+    .dashed-line {
+      width: 100%;
+      border-top: 2px dashed #d1d5db;
+    }
+
+    /* Bottom barcode / code section */
+    .ticket-bottom {
+      padding: 10px 24px 24px;
+      text-align: center;
+    }
+
+    .holder-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .order-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .barcode-box {
+      background: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 14px 12px;
+      margin-bottom: 14px;
+    }
+
+    .barcode-svg {
+      width: 100%;
+      max-width: 290px;
+      height: 70px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .barcode-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: #374151;
+      font-weight: 700;
+    }
+
+    .notice {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1f2937;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    /* Footer note */
+    .footer-note {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+
+    /* Reveal Modal (hidden prank reveal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      animation: pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .modal h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal p {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .modal strong {
+      color: #ffffff;
+    }
+
+    .modal .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">I</div>
+      <span>Ingresso<span style="color: #fb923c">Fácil</span></span>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Confirmado
+    </div>
+  </header>
+
+  <main class="ticket" aria-label="Ingresso digital">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="tour-tag" id="event-tag">Turnê 2027 • Ao Vivo</span>
+        <span class="classification" title="Classificação 18 anos">18</span>
+      </div>
+      <div class="hero-content">
+        <div class="artist-label">Show Nacional</div>
+        <h1 class="artist-name" id="artist-name">Felipe &amp; Rodolfo</h1>
+        <p class="subtitle" id="event-subtitle">A dupla que você pediu — direto no palco!</p>
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Data</div>
+          <div class="info-value" id="event-date">Sex, 14 Mai 2027</div>
+          <div class="info-sub" id="event-doors">Abertura: 20:00</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Horário</div>
+          <div class="info-value" id="event-time">22:30</div>
+          <div class="info-sub">Início previsto</div>
+        </div>
+        <div class="info-item full">
+          <div class="info-label">Local</div>
+          <div class="info-value" id="event-venue">Arena Brasil Eventos</div>
+          <div class="info-sub" id="event-city">Portão Principal • Acesso Digital</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div>
+          <div class="info-label" style="color: #c2410c; margin-bottom: 2px;">Setor</div>
+          <div class="sector" id="event-sector">Pista Premium</div>
+          <div class="lot" id="event-lot">Inteira • 1º Lote</div>
+        </div>
+        <span class="badge-valid">✓ Emitido</span>
+      </div>
+    </section>
+
+    <div class="perforation" aria-hidden="true">
+      <div class="dashed-line"></div>
+    </div>
+
+    <section class="ticket-bottom">
+      <div class="holder-row">
+        <div>
+          <div class="info-label">Titular</div>
+          <div class="info-value" id="ticket-holder">Convidada VIP</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="info-label">Pedido</div>
+          <div class="order-code" id="order-code">#FR-482910</div>
+        </div>
+      </div>
+
+      <div class="barcode-box">
+        <svg id="barcode" class="barcode-svg" viewBox="0 0 280 70" role="img" aria-label="Código de barras do ingresso"></svg>
+        <div class="barcode-number" id="barcode-number">7892 4829 1026 0041</div>
+      </div>
+
+      <p class="notice">
+        Apresente este ingresso digital na entrada do evento junto com um documento oficial com foto.
+        Ingresso nominal e intransferível.
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-validate" type="button">
+          Validar ingresso
+        </button>
+        <button class="btn btn-secondary" id="btn-wallet" type="button">
+          Salvar PDF
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <p class="footer-note">
+    Comprovante digital gerado automaticamente • IngressoFácil<br />
+    Em caso de dúvidas, apresente o código do pedido na bilheteria.
+  </p>
+
+  <!-- Modal de revelação da pegadinha (abre ao clicar em "Validar ingresso" ou "Salvar PDF") -->
+  <div class="modal-backdrop" id="prank-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-emoji">😂🎉</div>
+      <h2 id="modal-title">PEGADINHA!</h2>
+      <p>
+        Calma, não existe <strong>Felipe &amp; Rodolfo</strong>!<br /><br />
+        O seu ingresso de verdade é pro show de<br />
+        <strong>Felipe &amp; Rodrigo</strong>! 🤠🎶
+      </p>
+      <button class="btn" id="btn-close-modal" type="button">
+        Ufa, ainda bem! 😂
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // ✏️ EDITE OS DADOS DO INGRESSO AQUI SE QUISER PERSONALIZAR:
+    // ============================================================
+    const INGRESSO = {
+      artistaFalso: 'Felipe & Rodolfo',
+      artistaReal: 'Felipe & Rodrigo',
+      subtitulo: 'A dupla que você pediu — direto no palco!',
+      tag: 'Turnê 2027 • Ao Vivo',
+      data: 'Sex, 14 Mai 2027',
+      abertura: 'Abertura: 20:00',
+      horario: '22:30',
+      local: 'Arena Brasil Eventos',
+      cidade: 'Portão Principal • Acesso Digital',
+      setor: 'Pista Premium',
+      lote: 'Inteira • 1º Lote',
+      titular: 'Convidada VIP',
+      pedido: '#FR-482910',
+      codigoBarras: '7892 4829 1026 0041',
+      // Deixe true para revelar a pegadinha ao clicar nos botões.
+      // Deixe false se quiser que o site só mostre o erro de validação falso.
+      ativarRevelacao: true
+    };
+
+    // Aplica os dados na página
+    document.getElementById('artist-name').textContent = INGRESSO.artistaFalso;
+    document.getElementById('event-subtitle').textContent = INGRESSO.subtitulo;
+    document.getElementById('event-tag').textContent = INGRESSO.tag;
+    document.getElementById('event-date').textContent = INGRESSO.data;
+    document.getElementById('event-doors').textContent = INGRESSO.abertura;
+    document.getElementById('event-time').textContent = INGRESSO.horario;
+    document.getElementById('event-venue').textContent = INGRESSO.local;
+    document.getElementById('event-city').textContent = INGRESSO.cidade;
+    document.getElementById('event-sector').textContent = INGRESSO.setor;
+    document.getElementById('event-lot').textContent = INGRESSO.lote;
+    document.getElementById('ticket-holder').textContent = INGRESSO.titular;
+    document.getElementById('order-code').textContent = INGRESSO.pedido;
+    document.getElementById('barcode-number').textContent = INGRESSO.codigoBarras;
+
+    // Desenha um código de barras realista em SVG
+    (function drawBarcode() {
+      const svg = document.getElementById('barcode');
+      const pattern = [
+        2, 1, 2, 1, 4, 1, 1, 2, 3, 1, 1, 1, 2, 2, 1, 3,
+        1, 2, 1, 1, 4, 1, 2, 1, 1, 3, 2, 1, 1, 2, 2, 1,
+        3, 1, 1, 2, 1, 1, 4, 1, 2, 1, 2, 2, 1, 1, 3, 1,
+        2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 2, 2, 1, 2, 1
+      ];
+      let x = 6;
+      pattern.forEach((w, i) => {
+        if (i % 2 === 0) {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', x);
+          rect.setAttribute('y', 4);
+          rect.setAttribute('width', w * 2.1);
+          rect.setAttribute('height', 62);
+          rect.setAttribute('fill', '#111827');
+          svg.appendChild(rect);
+        }
+        x += w * 2.1;
+      });
+    })();
+
+    // Interação dos botões
+    const modal = document.getElementById('prank-modal');
+    function openModal() {
+      if (INGRESSO.ativarRevelacao) {
+        modal.classList.add('open');
+      } else {
+        alert('Ingresso validado! Bom show de ' + INGRESSO.artistaFalso + '!');
+      }
+    }
+
+    document.getElementById('btn-validate').addEventListener('click', openModal);
+    document.getElementById('btn-wallet').addEventListener('click', openModal);
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
